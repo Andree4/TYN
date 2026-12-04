@@ -1,0 +1,1 @@
+Código anterior retirado del producto el 2026-10-29. Conservado solo como referencia histórica reversible. No se compila, ejecuta ni distribuye. Sus pruebas describen contratos retirados y no forman parte de la verificación actual. No usar este código para implementar nuevas funcionalidades.

@@ -1,0 +1,11 @@
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+const root='labs/transcriptor/native-translation-trial';await mkdir(root,{recursive:true});
+const releaseResponse=await fetch('https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6');if(!releaseResponse.ok)throw Error(String(releaseResponse.status));
+const releases=await releaseResponse.json();
+const candidates=releases.flatMap(r=>(r.assets??[]).filter(a=>/win.*vulkan.*x64.*zip|win.*x64.*vulkan.*zip/i.test(a.name)).map(a=>({tag:r.tag_name,name:a.name,url:a.browser_download_url,bytes:a.size,sha256:a.digest?.replace('sha256:','')})));
+const repo='mradermacher/translategemma-4b-it-GGUF';
+const meta=await(await fetch('https://huggingface.co/api/models/'+repo)).json();
+const tree=await(await fetch(`https://huggingface.co/api/models/${repo}/tree/${meta.sha}?recursive=true`)).json();
+const model=tree.find(f=>/Q4_K_M\.gguf$/.test(f.path));if(!model?.lfs?.oid)throw Error('No pinned Q4 model');
+const result={candidates,model:{repo,revision:meta.sha,path:model.path,url:`https://huggingface.co/${repo}/resolve/${meta.sha}/${model.path}`,bytes:model.size,sha256:model.lfs.oid}};
+await writeFile(root+'/manifest.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

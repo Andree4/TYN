@@ -1,0 +1,44 @@
+{
+  "name": "tyn",
+  "version": "2.8.0",
+  "description": "Tools You Need - Native Desktop Productivity Suite",
+  "main": "./out/main/index.js",
+  "author": "TYN Team",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build && node scripts/copy-runtime.mjs",
+    "start": "electron .",
+    "test": "vitest run",
+    "dist:win": "npm run build && node scripts/package-windows.mjs",
+    "format": "prettier --write src/platform src/modules src/app src/preload src/shared"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "better-sqlite3": "13.0.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@testing-library/react": "^16.2.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "^3.0.0",
+    "jsdom": "^26.0.0",
+    "prettier": "3.9.10",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "5.0.5"
+  }
+}

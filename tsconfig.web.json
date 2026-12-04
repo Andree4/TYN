@@ -1,0 +1,56 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@renderer/*": [
+        "src/platform/renderer/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ],
+      "@tools/*": [
+        "src/app/*"
+      ],
+      "@platform/*": [
+        "src/platform/*"
+      ],
+      "@modules/*": [
+        "src/modules/*"
+      ]
+    }
+  },
+  "include": [
+    "src/renderer/src/**/*",
+    "src/platform/renderer/**/*",
+    "src/platform/contracts/tool.ts",
+    "src/platform/contracts/components.ts",
+    "src/platform/shared/**/*",
+    "src/modules/*/renderer/**/*",
+    "src/modules/*/shared/**/*",
+    "src/modules/*/manifest.ts",
+    "src/app/catalog.ts",
+    "src/app/planned-tools/**/*",
+    "src/app/renderer-modules.tsx",
+    "src/shared/**/*"
+  ]
+}

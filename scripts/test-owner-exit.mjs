@@ -1,0 +1,11 @@
+import {spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
+import {resolve} from 'node:path';
+import {writeFile} from 'node:fs/promises';
+const executable=resolve('resources/transcriptor/bin/tyn-transcriptor.exe');
+const args=['--model',resolve('resources/transcriptor/models/nemotron.gguf'),'--language','en-US','--file',resolve('labs/transcriptor/samples/en-two-cities.wav'),'--managed','1'];
+const parentCode=`const {spawn}=require('node:child_process');const {createInterface}=require('node:readline');const engine=spawn(${JSON.stringify(executable)},${JSON.stringify(args)},{windowsHide:true});console.log('PID '+engine.pid);engine.stdin.on('error',()=>{});engine.stderr.resume();createInterface({input:engine.stdout}).on('line',line=>{const e=JSON.parse(line);if(e.type==='ready')console.log('READY');});setInterval(()=>{},1000);`;
+const parent=spawn(process.execPath,['-e',parentCode],{windowsHide:true});let pid=0;let killed=false;const started=Date.now();
+const lines=createInterface({input:parent.stdout});lines.on('line',line=>{if(line.startsWith('PID '))pid=Number(line.slice(4));if(line==='READY'){killed=true;parent.kill();}});parent.stderr.on('data',b=>process.stderr.write(b));
+const deadline=setTimeout(()=>{parent.kill();if(pid)try{process.kill(pid);}catch{}process.exitCode=1;console.error('Owner-exit test timeout');},25000);
+parent.on('close',async()=>{if(!killed||!pid){clearTimeout(deadline);process.exitCode=1;return;}let exited=false;for(let i=0;i<75;i++){try{process.kill(pid,0);}catch{exited=true;break;}await new Promise(r=>setTimeout(r,200));}clearTimeout(deadline);if(!exited)try{process.kill(pid);}catch{}const result={ok:exited,engineStoppedAfterOwnerExit:exited,elapsedMs:Date.now()-started};await writeFile('labs/transcriptor/results/owner-exit.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(!exited)process.exitCode=1;});

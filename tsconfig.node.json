@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": [
+        "src/shared/*"
+      ],
+      "@main/*": [
+        "src/main/*"
+      ],
+      "@tools/*": [
+        "src/app/*"
+      ],
+      "@renderer/*": [
+        "src/platform/renderer/*"
+      ],
+      "@platform/*": [
+        "src/platform/*"
+      ],
+      "@modules/*": [
+        "src/modules/*"
+      ]
+    }
+  },
+  "include": [
+    "electron.vite.config.*",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/shared/**/*",
+    "src/tools/**/*",
+    "src/renderer/**/*",
+    "tests/**/*",
+    "src/platform/**/*",
+    "src/modules/**/*",
+    "src/app/**/*"
+  ]
+}

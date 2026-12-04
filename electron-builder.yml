@@ -1,0 +1,40 @@
+appId: com.tyn.desktop
+productName: TYN
+compression: normal
+npmRebuild: false
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - '!node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**/*'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*'
+  - '!node_modules/better-sqlite3/prebuilds/linux*'
+  - '!node_modules/better-sqlite3/prebuilds/darwin*'
+  - '!node_modules/better-sqlite3/prebuilds/win32-arm64.node'
+extraResources:
+  - from: resources/transcriptor/bin
+    to: transcriptor/bin
+  - from: resources/transcriptor/licenses
+    to: transcriptor/licenses
+asarUnpack:
+  - node_modules/onnxruntime-node/**/*
+  - node_modules/better-sqlite3/**/*
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+portable:
+  splashImage: build/portable-splash.bmp
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  deleteAppDataOnUninstall: false
